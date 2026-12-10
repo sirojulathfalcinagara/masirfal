@@ -25,6 +25,21 @@ footer{background:#063521;color:#d8ece1;text-align:center;padding:24px;margin-to
 #toast{position:fixed;z-index:3;bottom:16px;left:16px;right:16px;margin:auto;max-width:420px;background:#131E18;color:#fff;padding:12px;border-radius:10px}#toast:empty{display:none}
 @media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row}}
 @media print{header,footer,form,button,.side,.stats{display:none}}
+
+header{background:#fff;color:var(--p);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 2px 12px #06352114}
+header b::before{content:"SA";display:inline-grid;place-items:center;width:40px;height:40px;margin-right:10px;border-radius:50%;background:var(--p);color:#fff;font-size:14px}
+header nav{max-width:100%}header nav a{color:#33463b;padding:10px}header nav a.on{background:#e4f0e9;color:var(--p)}header nav a[href="#admin"]{background:var(--g);color:#1d1400}
+.hero{border-radius:18px;display:flex;align-items:center;min-height:380px}.hero h1{max-width:22ch;font-size:clamp(28px,4.2vw,44px)}
+.quick{margin:-32px 24px 0;position:relative}.quick a{border:0;border-top:4px solid var(--g);box-shadow:0 10px 28px #0635211f}
+.banner{background:var(--p);color:#fff;border-radius:16px;border-bottom:5px solid var(--g);padding:32px;margin-bottom:24px}.banner h1{color:#fff;margin:0}.banner p{margin:6px 0 0;color:#cfe5d8}
+.duo{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.duo .grid{grid-template-columns:1fr}
+.info h2{font-size:20px;margin:28px 0 8px;padding-left:12px;border-left:4px solid var(--g)}
+.head{display:flex;justify-content:space-between;align-items:baseline}.head a{color:var(--p2);font-weight:600}
+.meta{font-size:13px;color:#5b6b61}.meta span{background:#e4f0e9;color:var(--p);border-radius:20px;padding:3px 10px;margin-right:6px}
+.rows{display:grid;gap:12px}.rows .card{border-left:4px solid var(--p2)}
+#cari{max-width:420px;margin-bottom:18px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.foto{position:relative;display:block;border-radius:14px;overflow:hidden;background:#dfe9e3}.foto[hidden]{display:none}.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.foto span{position:absolute;inset:auto 0 0;padding:28px 14px 10px;color:#fff;background:linear-gradient(#0000,#000c)}
+@media(max-width:760px){.quick{margin:16px 0 0}header nav a{white-space:nowrap}}
 </style></head><body>
 <header><b>MA Sirojul Athfal Cinagara</b><nav id="nav"></nav></header><main id="app"></main><footer>MA Sirojul Athfal Cinagara</footer><div id="toast" role="status"></div>
 <script src="config.js"></script><script src="app.js"></script></body></html>
