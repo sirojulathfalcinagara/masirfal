@@ -15,8 +15,10 @@ function keluar(){ token=A=null; sessionStorage.clear(); render(); }
 const PAGES = {beranda:'Beranda',profil:'Profil',akademik:'Akademik',kesiswaan:'Kesiswaan',berita:'Berita',pengumuman:'Pengumuman',galeri:'Galeri',ppdb:'PPDB Online',kontak:'Kontak',admin:'Login'};
 const card = (x,judul,isi,img) => `<article class="card">${url(img)?`<img loading="lazy" alt="${esc(judul)}" src="${url(img)}">`:''}<h3>${esc(judul)}</h3>${esc(isi)}</article>`;
 const list = (a,f) => a.length ? `<div class="grid">${a.map(f).join('')}</div>` : muat ? '<div class="skel" aria-label="Memuat"></div>' : '<p>Belum ada data.</p>';
-const berita = a => list(a,x=>card(x,x.judul,x.tanggal+' · '+x.kategori+'\n'+x.isi,x.gambar));
-const umum = a => list(a,x=>`<article class="card"><h3>${esc(x.judul)}</h3>${esc(x.isi)} ${url(x.lampiran)?`<a href="${url(x.lampiran)}" target="_blank" rel="noopener">Lampiran PDF</a>`:''}</article>`);
+const tgl = t => /^\d{4}-\d\d-\d\d$/.test(t) ? new Date(t+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : t;
+const berita = a => list(a,x=>`<article class="card news">${url(x.gambar)?`<img loading="lazy" alt="" src="${url(x.gambar)}">`:''}<div class="meta"><span>${esc(x.kategori||'Berita')}</span> ${esc(tgl(x.tanggal))}</div><h3>${esc(x.judul)}</h3>${esc(x.isi)}</article>`);
+const umum = a => a.length ? `<div class="rows">${a.map(x=>`<article class="card"><div class="meta">${esc(tgl(x.tanggal))}</div><h3>${esc(x.judul)}</h3>${esc(x.isi)}${url(x.lampiran)?`\n<a href="${url(x.lampiran)}" target="_blank" rel="noopener">Unduh lampiran</a>`:''}</article>`).join('')}</div>` : list(a);
+const kepala = (j,h) => `<div class="head"><h2>${j}</h2><a href="#${h}">Lihat semua</a></div>`;
 const teks = (...k) => k.map(([key,j])=>`<h2>${j}</h2><div class="card">${esc(D.set[key]||'Belum diisi.')}</div>`).join('');
 const inp = (n,l,t='text') => `<label>${l}<input name="${n}" type="${t}" required></label>`;
 
@@ -40,15 +42,15 @@ function kolom(c){
   return `<label>${l}<input name="${c}" type="${tgl?'date':'text'}" ${c==='tanggal'?`required value="${new Date().toLocaleDateString('sv')}"`:''} ${c==='judul'?'required':''}></label>`;
 }
 const VIEW = {
-  beranda:()=>`<section class="hero"><h1>Mewujudkan Generasi Islami, Cerdas, Berakhlak Mulia, dan Berprestasi</h1><a class="btn" href="#ppdb">Daftar Sekarang</a> <a class="btn alt" href="#profil">Lihat Profil</a></section><div class="quick"><a href="#ppdb">Daftar PPDB<small>Isi formulir dan cek status</small></a><a href="#pengumuman">Pengumuman<small>Informasi resmi madrasah</small></a><a href="#kontak">Hubungi kami<small>Kirim pertanyaan</small></a></div>${teks(['sambutan','Sambutan Kepala Madrasah'],['visi','Visi'],['misi','Misi'])}<h2>Berita Terbaru</h2>${berita(D.berita.slice(0,3))}<h2>Pengumuman</h2>${umum(D.pengumuman.slice(0,3))}<h2>Agenda</h2>${list(D.agenda,x=>card(x,x.judul,x.tanggal+' · '+x.lokasi))}`,
+  beranda:()=>`<section class="hero"><div><h1>Mewujudkan Generasi Islami, Cerdas, Berakhlak Mulia, dan Berprestasi</h1><a class="btn" href="#ppdb">Daftar Sekarang</a> <a class="btn alt" href="#profil">Lihat Profil</a></div></section><div class="quick"><a href="#ppdb">Daftar PPDB<small>Isi formulir dan cek status</small></a><a href="#pengumuman">Pengumuman<small>Informasi resmi madrasah</small></a><a href="#kontak">Hubungi kami<small>Kirim pertanyaan</small></a></div>${teks(['sambutan','Sambutan Kepala Madrasah'])}<div class="duo"><div>${teks(['visi','Visi'])}</div><div>${teks(['misi','Misi'])}</div></div>${kepala('Berita Terbaru','berita')}${berita(D.berita.slice(0,3))}<div class="duo"><div>${kepala('Pengumuman','pengumuman')}${umum(D.pengumuman.slice(0,3))}</div><div><h2>Agenda</h2>${list(D.agenda,x=>card(x,x.judul,tgl(x.tanggal)+'\n'+x.lokasi))}</div></div>`,
   profil:()=>teks(['sejarah','Sejarah'],['identitas','Identitas'],['visi','Visi'],['misi','Misi'],['tujuan','Tujuan'],['struktur','Struktur Organisasi'],['fasilitas','Fasilitas'])+`<h2>Guru</h2>${list(D.guru,x=>card(x,x.nama,x.jabatan+' · '+x.mapel,x.foto))}`,
-  akademik:()=>teks(['kurikulum','Kurikulum'],['jadwal','Jadwal'],['kalender','Kalender Pendidikan'],['program_unggulan','Program Unggulan'],['prestasi_akademik','Prestasi Akademik']),
-  kesiswaan:()=>teks(['osim','OSIM'],['ekstrakurikuler','Ekstrakurikuler'],['kegiatan','Kegiatan'],['prestasi_siswa','Prestasi Siswa'],['tata_tertib','Tata Tertib']),
-  berita:()=>`<h2>Berita</h2><input id="cari" placeholder="Cari berita" aria-label="Cari berita"><div id="hasil">${berita(D.berita)}</div>`,
-  pengumuman:()=>`<h2>Pengumuman</h2>${umum(D.pengumuman)}`,
-  galeri:()=>`<h2>Galeri</h2>${list(D.galeri,x=>`<a class="card" href="${url(x.url)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(x.judul)}" src="${url(x.url)}">${esc(x.judul)} · ${esc(x.kategori)}</a>`)}`,
-  ppdb:()=>`<h2>PPDB Online</h2>${teks(['ppdb_info','Persyaratan & Jadwal'])}<h2>Formulir</h2><form data-a="daftar">${inp('nama','Nama calon siswa')}${inp('nik','NIK (16 digit)')}${inp('tgl_lahir','Tanggal lahir','date')}${inp('asal_sekolah','Asal sekolah')}${inp('nama_wali','Nama wali')}${inp('hp','No. WA wali','tel')}<label><input type="checkbox" name="izin"> Bersedia menerima notifikasi WhatsApp</label><button>Kirim Pendaftaran</button></form><h2>Cek Status</h2><form data-a="cek">${inp('id','Nomor pendaftaran')}${inp('tgl_lahir','Tanggal lahir','date')}<button>Cek</button></form><div id="bukti"></div>`,
-  kontak:()=>`${teks(['alamat','Alamat'],['kontak','WhatsApp & Email'])}<h2>Kirim Pesan</h2><form data-a="pesan">${inp('nama','Nama')}${inp('kontak','WA / Email')}<label>Pesan<textarea name="isi" required></textarea></label><button>Kirim</button></form>`,
+  akademik:()=>`<div class="info">${teks(['kurikulum','Kurikulum'],['jadwal','Jadwal'],['kalender','Kalender Pendidikan'],['program_unggulan','Program Unggulan'],['prestasi_akademik','Prestasi Akademik'])}</div>`,
+  kesiswaan:()=>`<div class="info">${teks(['osim','OSIM'],['ekstrakurikuler','Ekstrakurikuler'],['kegiatan','Kegiatan'],['prestasi_siswa','Prestasi Siswa'],['tata_tertib','Tata Tertib'])}</div>`,
+  berita:()=>`<input id="cari" placeholder="Cari berita" aria-label="Cari berita"><div id="hasil">${berita(D.berita)}</div>`,
+  pengumuman:()=>umum(D.pengumuman),
+  galeri:()=>`<div class="chips">${['',...new Set(D.galeri.map(x=>x.kategori).filter(Boolean))].map(k=>`<button data-kat="${esc(k)}">${esc(k||'Semua')}</button>`).join('')}</div>${list(D.galeri,x=>`<a class="foto" data-k="${esc(x.kategori)}" href="${url(x.url)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(x.judul)}" src="${url(x.url)}"><span>${esc(x.judul)}</span></a>`)}`,
+  ppdb:()=>`${teks(['ppdb_info','Persyaratan & Jadwal'])}<h2>Formulir</h2><form data-a="daftar">${inp('nama','Nama calon siswa')}${inp('nik','NIK (16 digit)')}${inp('tgl_lahir','Tanggal lahir','date')}${inp('asal_sekolah','Asal sekolah')}${inp('nama_wali','Nama wali')}${inp('hp','No. WA wali','tel')}<label><input type="checkbox" name="izin"> Bersedia menerima notifikasi WhatsApp</label><button>Kirim Pendaftaran</button></form><h2>Cek Status</h2><form data-a="cek">${inp('id','Nomor pendaftaran')}${inp('tgl_lahir','Tanggal lahir','date')}<button>Cek</button></form><div id="bukti"></div>`,
+  kontak:()=>`<div class="duo"><div>${teks(['alamat','Alamat'],['kontak','WhatsApp & Email'])}</div><div><h2>Kirim Pesan</h2><form data-a="pesan">${inp('nama','Nama')}${inp('kontak','WA / Email')}<label>Pesan<textarea name="isi" rows="6" required></textarea></label><button>Kirim Pesan</button></form></div></div>`,
   admin:()=>{
     if(!token) return `<h2>Login Admin</h2><form data-a="login">${inp('user','Username')}${inp('pass','Password','password')}<button>Masuk</button></form>`;
     if(!A) return '<p>Memuat data…</p>';
@@ -67,7 +69,8 @@ function render(){
   const p = page();
   $('#nav').innerHTML = Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" class="${k===p?'on':''}">${v}</a>`).join('');
   document.body.classList.toggle('lebar', p==='admin' && !!token);
-  $('#app').innerHTML = VIEW[p]();
+  const sub={profil:'Mengenal madrasah kami',akademik:'Kurikulum, jadwal, dan program belajar',kesiswaan:'Organisasi, kegiatan, dan tata tertib',berita:'Kabar terbaru dari madrasah',pengumuman:'Informasi resmi madrasah',galeri:'Dokumentasi kegiatan',ppdb:'Penerimaan peserta didik baru',kontak:'Alamat dan cara menghubungi kami'}[p];
+  $('#app').innerHTML = (sub?`<div class="banner"><h1>${PAGES[p]}</h1><p>${sub}</p></div>`:'') + VIEW[p]();
 }
 async function muatAdmin(){ if(!token) return; try{ A=await api('semua'); if(page()==='admin') render(); }catch(e){ toast(e.message); } }
 
@@ -108,6 +111,7 @@ async function optimis(ubah,action,data){
 }
 document.addEventListener('click',async e=>{
   const x=e.target.dataset;
+  if(x.kat!==undefined) document.querySelectorAll('.foto').forEach(f=>f.hidden=!!x.kat && f.dataset.k!==x.kat);
   if(x.tab){ tab=x.tab; render(); }
   if(x.edit) for(const [k,v] of Object.entries(A[tab].rows[x.edit])) { const el=$(`form[data-a=simpan] [name="${k}"]`); if(!el) continue;
     if(el.type==='date' && v && !/^\d{4}-\d\d-\d\d$/.test(v)) el.type='text';
