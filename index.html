@@ -39,6 +39,16 @@ footer{background:var(--p);color:#d3e8dd;text-align:center;padding:32px 16px;whi
 @media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row}.side b{display:none}.hero{min-height:320px}.quick{grid-template-columns:1fr 1fr}
 #bawah{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:3;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}#bawah a{display:flex;flex-direction:column;align-items:center;font-size:12px;padding:4px}body:not(.lebar){padding-bottom:70px}}
 @media print{header,footer,form,button,.side,.stats,#bawah{display:none}}
+header b small{display:block;margin:-6px 0 0 50px;font-weight:400;color:var(--m)}header b::before{float:left}
+header nav a[href="#ppdb"]{background:#FECE67;color:#3d2c00}
+.angka{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.angka b{display:block;font-size:30px;color:var(--p)}
+.tiga{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.guru{text-align:center}.guru img,.guru i{display:grid;place-items:center;width:96px;height:96px;margin:auto;border-radius:50%;object-fit:cover;background:#e3efe8}
+.ppdb{display:grid;gap:24px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.ppdb form{max-width:none}
+.alat{display:flex;gap:12px;margin-top:20px}.alat input{max-width:360px}
+@media(max-width:760px){.ppdb{grid-template-columns:minmax(0,1fr)}}
+#cetak{display:none}.alat{flex-wrap:wrap}
+@media print{body.cetak>*{display:none!important}body.cetak>#cetak{display:block!important}}
 </style></head><body>
-<header><b>MA Sirojul Athfal Cinagara</b><nav id="nav"></nav></header><main id="app"></main><footer>MA Sirojul Athfal Cinagara</footer><nav id="bawah" aria-label="Navigasi bawah"></nav><div id="toast" role="status"></div>
+<header><b>MA Sirojul Athfal<small>Cinagara, Kab. Bogor</small></b><nav id="nav"></nav></header><main id="app"></main><footer>MA Sirojul Athfal Cinagara</footer><nav id="bawah" aria-label="Navigasi bawah"></nav><div id="toast" role="status"></div>
 <script src="config.js"></script><script src="app.js"></script></body></html>
